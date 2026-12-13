@@ -310,7 +310,7 @@ A single static page in [`site/`](site/) (nginx on Alpine, `fly.toml`: app `pine
 cd site && fly deploy            # first time: fly launch --copy-config --name pineacam-tutor-kl --no-deploy
 ```
 
-Intended URL: <https://pineacam-tutor-kl.fly.dev>. Status note: the T14's Fly login had expired when this README was written, so the page is **ready to deploy but may not be live yet**.
+**Live:** <https://pineacam-tutor-kl.fly.dev> (region `sin`).
 
 ## 🗂️ Repo layout
 
