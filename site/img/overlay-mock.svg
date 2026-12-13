@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Touchscreen overlay mock-up"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111c33"/></linearGradient></defs>
+<style>text{font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif;fill:#e5edf8}.t{font-size:15px;font-weight:700}.s{font-size:12px;fill:#9fb2cc}.b{fill:#16233d;stroke:#2f4a76;stroke-width:1.5}.g{fill:#10301f;stroke:#2f8f5b;stroke-width:1.5}.o{fill:#33250f;stroke:#d9922b;stroke-width:1.5}.r{fill:#3a1620;stroke:#d9506b;stroke-width:1.5;stroke-dasharray:6 4}.l{stroke:#7dd3fc;stroke-width:1.8;fill:none}</style>
+<rect width="640" height="400" rx="16" fill="#05080f"/><rect x="14" y="14" width="612" height="372" rx="10" fill="#1a2233" stroke="#33415c"/>
+<text x="34" y="52" class="s">(mock-up of the camera view, not a photo)</text>
+<rect x="30" y="70" width="580" height="300" rx="12" fill="#0b1220" fill-opacity=".92" stroke="#3b82f6"/>
+<text x="50" y="102" class="t" style="fill:#7dd3fc">PROBLEM · math · confidence high</text>
+<text x="50" y="136" style="font-size:20px">Solve  x² − 5x + 6 = 0  and find both roots.</text>
+<line x1="50" y1="156" x2="590" y2="156" stroke="#2f4a76"/>
+<text x="50" y="186" class="t" style="fill:#fbbf24">HINT 2 of 4 · nudge toward the method</text>
+<text x="50" y="216" style="font-size:16px">Consider factoring. Look for two numbers that relate</text>
+<text x="50" y="240" style="font-size:16px">to the constant term and the middle coefficient.</text>
+<rect x="50" y="274" width="540" height="64" rx="8" fill="#33250f" stroke="#d9922b"/>
+<text x="64" y="302" class="t">Tutor says (voice)</text><text x="64" y="324" class="s">"Good thinking! What two numbers multiply to 6 and add to −5?"</text>
+</svg>
