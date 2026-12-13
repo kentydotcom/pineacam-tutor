@@ -95,6 +95,18 @@ def substance(t):
     return len(re.findall(r"[A-Za-z0-9\u4e00-\u9fff]", t or ""))
 
 
+def caller_holds_lock():
+    """True if a test wrapper holds the shared camera lock and told us so via /tmp/tutor/lock_held (containing its PID)."""
+    if os.environ.get("TUTOR_LOCK_HELD") == "1":
+        return True
+    try:
+        pid = int(open(os.path.join(SNAP_DIR, "lock_held")).read().strip())
+        os.kill(pid, 0)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
 def harness_running():
     return subprocess.run(["pgrep", "-f", "o5-harness-rs"], stdout=subprocess.DEVNULL).returncode == 0
 
@@ -137,7 +149,10 @@ def grab_jpeg(timeout=5.0):
             pass
         raise RuntimeError("camera snapshot timed out")
     # Harness not running: take the camera ourselves, politely, under the shared board-wide camera lock.
-    r = subprocess.run(["flock", "-w", "20", CAMERA_LOCK, sys.executable, os.path.join(HERE, "snap_once.py"), out],
+    # Standalone capture takes the shared board-wide camera lock. Exception: a test wrapper that ALREADY holds it (and calls us
+    # while holding it) sets TUTOR_LOCK_HELD=1, otherwise our own flock would wait on the wrapper's lock until timeout.
+    lock_cmd = [] if caller_holds_lock() else ["flock", "-w", "20", CAMERA_LOCK]
+    r = subprocess.run(lock_cmd + [sys.executable, os.path.join(HERE, "snap_once.py"), out],
                        capture_output=True, text=True, timeout=45,
                        env=dict(os.environ, LD_LIBRARY_PATH="/usr/local/lib:/usr/lib:/opt/lib:/opt/usr/lib:/soc/lib"))
     if r.returncode != 0:
