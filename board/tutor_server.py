@@ -241,7 +241,7 @@ Return ONLY JSON: {{"correct": true|false, "close": true|false (right idea, smal
 
 
 def lang_name(lang):
-    return "Chinese (简体中文)" if lang == "zh" else "English"
+    return "English"   # English-only voice: spoken hints/feedback are English whatever the problem language
 
 
 # ---------------------------------------------------------------- solving (background)
@@ -318,7 +318,7 @@ def wait_solution(timeout=40):
 
 NO_PROBLEM = ("No problem is loaded yet. Ask the student to hold the problem flat in front of the camera, about 20 cm away, "
               "well lit, and call tutor_read_problem - or have them read it out and call tutor_set_problem.")
-SOCRATIC = ("Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final "
+SOCRATIC = ("Tutor rules: speak English only, 1-2 short sentences, end with ONE question, never state the final "
             "answer or do the calculation for the student, and praise effort. ")
 
 
