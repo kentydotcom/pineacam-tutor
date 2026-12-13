@@ -130,6 +130,23 @@ the generated profile (it accepts the config and launches the feeder); the overl
 the realtime voice conversation itself (depends on MiniCPM-o 5 access for the board / key), the touchscreen overlay inside a running Harness
 (the overlay's compositing was tested with synthetic frames; the launcher owns the screen until Harness starts) and real handwriting under real lighting.
 
+## Current status (13 Dec 2026)
+
+* Dry run on the real PineaCam: reading the quadratic, hints 1 and 2, refusing to give the answer early, catching the sign error in
+  the student's working, accepting the corrected answer (2 or 3) and the Chinese braking problem with a Chinese hint all **passed**
+  at tool level. The live camera worked after a camera reset; the frames showed the room, so reading a real homework page under the
+  camera is still to be shown on video.
+* Live **voice** conversation is **blocked today**: `minicpm-o5-realtime` returns `404 model_not_found` for this key / binding. The
+  organisers have been notified. No code change is needed once o5 access is enabled.
+* Fallback `/root/tutor/activate.sh --o45` (MiniCPM-o-4.5-Realtime): not a working voice fallback today; the o4.5 realtime session
+  was closed by the server with a backend error on 13 Dec 2026.
+* Until o5 works, a real-device demo can be filmed at tool level: see [VIDEO_FALLBACK.md](VIDEO_FALLBACK.md).
+* Sample pages in `samples/` are generated (`tests/make_samples.py`) and show no people.
+
+## Team / author
+
+Kent Lau (solo) - OpenBMB / ModelBest PineaCam (松果CAM) hackathon, 13 Dec 2026.
+
 ## Safety and limits
 
 * The tutor can be wrong. The solution is cross-checked by a second model and a disagreement makes the agent cautious, but a teacher
