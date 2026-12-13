@@ -1,0 +1,80 @@
+== health
+{"ok": true, "credential": "device_binding", "harness_running": false, "our_feeder_running": false, "problem_loaded": false, "state": "idle", "cross_check": null, "hint_level": 0, "solver": "MiniCPM-V-4.7-35B-A3B", "vlm": "MiniCPM-V-4.7-35B-A3B", "ocr": "MiniCPM-OCR-1.0"}
+== read_problem (printed quadratic)
+PROBLEM LOADED (math, reading confidence: high). It is now shown on the screen.
+Problem: Problem 3
+Solve the equation x^2 - 5x + 6 = 0 and find both roots.
+The worked solution is being prepared privately (do NOT solve it yourself or reveal the answer). Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Now: briefly confirm what the problem asks, then ask the student what they think the first step is. If they are stuck call tutor_next_hint; when they have written something call tutor_check_work.
+
+== next_hint x4
+HINT 1 of 4 - question that points at the topic (shown on screen): What type of equation is this, and what are you trying to find? Identify the coefficients of x^2, x, and the constant term.
+Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Rephrase the hint in your own words as a guiding question. Do not read the hint number out.
+
+HINT 2 of 4 - nudge toward the method (shown on screen): Consider using the factoring method for quadratic equations. Look for two numbers that relate to the constant term and the middle coefficient.
+Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Rephrase the hint in your own words as a guiding question. Do not read the hint number out.
+
+HINT 3 of 4 - set-up of the first equation (shown on screen): Write the equation in factored form as (x - p)(x - q) = 0. What must p and q multiply to, and what must they add to?
+Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Rephrase the hint in your own words as a guiding question. Do not read the hint number out.
+
+HINT 4 of 4 - WORKED STEP (last hint before the answer) (shown on screen): Since the constant term is 6 and the middle term is -5, try the factors -2 and -3. Write out (x - 2)(x - 3) = 0 and expand it to verify.
+Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Rephrase the hint in your own words as a guiding question. Do not read the hint number out.
+That was the last hint. If the student still cannot continue, ask whether they want to see the full solution; only then call tutor_next_hint with reveal_answer=true.
+
+== check_answer (wrong, then right)
+NOT CORRECT (close - a small slip such as units, rounding or sign). Sign error Do NOT say the right value. Ask them to walk through their steps, or offer to check their written work with tutor_check_work, or give the next hint with tutor_next_hint.
+
+CORRECT. Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Celebrate, then ask the student to explain how they got it and what they would do if a number changed.
+
+== check_work (deliberate sign error)
+WORK READ (4 lines):
+1. x^2 - 5x + 6 = 0
+2. (x + 2)(x + 3) = 0
+3. x = -2 or x = -3
+4. Answer: x = -2, x = -3
+FIRST WRONG STEP: line 2  "(x + 2)(x + 3) = 0"  (sign error).
+Why (tutor only, do not read out as the fix): The student factored the quadratic as (x + 2)(x + 3), but the correct factors of 6 that add to -5 are -2 and -3, resulting in (x - 2)(x - 3).
+Guiding question to ask: Check the signs in your factors: when you expand (x + 2)(x + 3), what is the coefficient of the x term? Does it match the original equation?
+Lines that are fine: [1]. Start by praising: You correctly identified the structure of the problem and attempted to solve it by factoring.
+Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Tell the student which line to look at again and ask the guiding question; do NOT give the corrected line.
+
+== check_work (correct attempt)
+WORK READ (3 lines):
+1. x^2 - 5x + 6 = 0
+2. (x - 2)(x - 3) = 0
+3. x = 2 or x = 3
+NO WRONG STEP FOUND. Final answer correct: True. Praise: You correctly identified the factors of the quadratic expression and applied the zero product property accurately.
+Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Celebrate, then ask the student to explain in their own words why the method works, and offer a harder variation.
+
+== physics word problem
+PROBLEM LOADED (physics, reading confidence: high). It is now shown on the screen.
+Problem: Physics - Kinematics
+A ball is thrown straight up from the ground at 20 m/s. Taking g = 10 m/s^2 and ignoring air resistance, find (a) the maximum height it reaches and (b) the total time it is in the air.
+The worked solution is being prepared privately (do NOT solve it yourself or reveal the answer). Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Now: briefly confirm what the problem asks, then ask the student what they think the first step is. If they are stuck call tutor_next_hint; when they have written something call tutor_check_work.
+
+HINT 1 of 4 - question that points at the topic (shown on screen): What are the initial velocity and acceleration given in the problem? What do we need to find for part (a) and part (b)?
+Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Rephrase the hint in your own words as a guiding question. Do not read the hint number out.
+
+== Chinese physics problem
+PROBLEM LOADED (physics, reading confidence: high). It is now shown on the screen.
+Problem: 物理·匀变速直线运动
+一辆汽车以 36 km/h 的速度行驶，刹车后以 2 m/s^2 的加速度做匀减速直线运动，求刹车后 6 s 内汽车的位移。
+The worked solution is being prepared privately (do NOT solve it yourself or reveal the answer). Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Now: briefly confirm what the problem asks, then ask the student what they think the first step is. If they are stuck call tutor_next_hint; when they have written something call tutor_check_work.
+
+HINT 1 of 4 - question that points at the topic (shown on screen): 题目给出了汽车的初速度、加速度和总时间，要求计算位移。这是一个匀减速直线运动问题，你需要注意汽车最终会停下来。
+Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Rephrase the hint in your own words as a guiding question. Do not read the hint number out.
+
+== dictated problem
+PROBLEM LOADED from the student's words and shown on the screen. Problem: Solve 3x + 5 = 20 for x.
+The worked solution is being prepared privately (do NOT solve it or reveal the answer). Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. Ask what the student thinks the first step is; use tutor_next_hint if they are stuck.
+
+CURRENT PROBLEM: Solve 3x + 5 = 20 for x.
+LAST HINT (level 0/4): (none yet)
+Tutor rules: speak in the student's language, 1-2 short sentences, end with ONE question, never state the final answer or do the calculation for the student, and praise effort. 
+
+== real camera
+I could not read a problem in the picture. Ask the student to hold the page flat, about 20 cm from the camera, with good light and the whole problem in view, then call tutor_read_problem again. (Or they can read it aloud and you call tutor_set_problem.)
+
+
+real	0m52.037s
+user	0m1.014s
+sys	0m0.204s

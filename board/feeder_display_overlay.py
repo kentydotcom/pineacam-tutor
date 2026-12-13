@@ -117,7 +117,9 @@ def blend(frame, panel, h):
 
 
 def main():
-    from maix import display, image  # imported late so the render code can be tested off-board
+    dry = os.environ.get("TUTOR_NO_DISPLAY") == "1"   # test mode: compose and dump frames, do not open the screen
+    if not dry:
+        from maix import display, image  # imported late so the render code can be tested off-board
     running = [True]
 
     def stop(*_):
@@ -125,7 +127,7 @@ def main():
 
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
-    disp = display.Display(width=W, height=H)
+    disp = None if dry else display.Display(width=W, height=H)
     raw = sys.stdin.buffer
     frame_len = W * H * 3
     panel, mtime, last_poll = None, 0.0, 0.0
@@ -164,12 +166,14 @@ def main():
                 if os.path.exists(DUMP_REQ) and np is not None:
                     Image.frombytes("RGB", (W, H), data).save(DUMP_OUT)
                     os.remove(DUMP_REQ)
-                disp.show(image.from_bytes(W, H, image.Format.FMT_RGB888, data, copy=False))
+                if disp is not None:
+                    disp.show(image.from_bytes(W, H, image.Format.FMT_RGB888, data, copy=False))
             except Exception as e:  # noqa: BLE001
                 print("[tutor display] frame failed: %r" % (e,), file=sys.stderr, flush=True)
     finally:
         try:
-            disp.close()
+            if disp is not None:
+                disp.close()
         except Exception:  # noqa: BLE001
             pass
 

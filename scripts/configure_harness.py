@@ -17,7 +17,7 @@ import os
 import re
 
 HARNESS = "/maixapp/modelbest/current/apps/map_omni_cam2"
-LIVE = "/root/o5_config.json"
+LIVE = os.environ.get("TUTOR_LIVE_CONFIG", "/root/o5_config.json")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENV = os.path.join(HERE, "tutor.env")
 

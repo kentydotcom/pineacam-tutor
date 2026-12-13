@@ -127,7 +127,8 @@ On a real PineaCam (MaixCAM2, Harness 1.1.7): the tool server over HTTP with gen
 physics word problems, a handwritten-style attempt with a deliberate sign error, a correct attempt, a dictated problem); the camera feeder
 (full-resolution snapshot while streaming frames to a Harness-style consumer, ~25 fps pipe, 0.2 s snapshot latency); Harness starting with
 the generated profile (it accepts the config and launches the feeder); the overlay renderer. Needs a live session to verify end to end:
-the realtime voice conversation itself (depends on MiniCPM-o 5 access for the board / key) and real handwriting under real lighting.
+the realtime voice conversation itself (depends on MiniCPM-o 5 access for the board / key), the touchscreen overlay inside a running Harness
+(the overlay's compositing was tested with synthetic frames; the launcher owns the screen until Harness starts) and real handwriting under real lighting.
 
 ## Safety and limits
 

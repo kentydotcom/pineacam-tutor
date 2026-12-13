@@ -7,7 +7,7 @@
 #   activate.sh --carry-key           keep the personal MAP key found in the live config (e.g. from another project's set_key)
 #   (any other flag is passed to configure_harness.py)
 set -eo pipefail
-D=/root/tutor; BK=$D/backups; LIVE=/root/o5_config.json
+D=/root/tutor; BK=$D/backups; LIVE=${TUTOR_LIVE_CONFIG:-/root/o5_config.json}
 if pgrep -f o5-harness-rs >/dev/null; then echo "O5 Harness is running - exit it on the board's home screen first (docs/03), then re-run."; exit 1; fi
 mkdir -p "$BK" && chmod 700 "$BK"
 EXTRA=""

@@ -86,6 +86,15 @@ def parse_json(text):
             return None
 
 
+def clean_text(t):
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", t or "")      # markdown image placeholders from OCR
+    return re.sub(r"\s+\n", "\n", t).strip()
+
+
+def substance(t):
+    return len(re.findall(r"[A-Za-z0-9\u4e00-\u9fff]", t or ""))
+
+
 def harness_running():
     return subprocess.run(["pgrep", "-f", "o5-harness-rs"], stdout=subprocess.DEVNULL).returncode == 0
 
@@ -158,7 +167,8 @@ Return ONLY one JSON object with keys:
 "language": "en" | "zh" | "other",
 "diagram": a short description of any figure or diagram (labelled lengths, angles, forces, circuit parts) or "",
 "student_work_present": true if handwritten working/answer by the student is visible below or beside the problem,
-"legible": true/false (false if the page is blurry, cut off or not a problem),
+"is_problem": true only if a readable maths / physics / science problem is visible; false for a room, objects, people, a blank or unreadable page,
+"legible": true/false (false if the page is blurry or cut off),
 "confidence": "high" | "medium" | "low".
 Never invent text you cannot read."""
 
@@ -322,13 +332,14 @@ def read_problem(args):
     th.join(30)
     info = parse_json(raw) or {}
     ocr_text = ocr_box.get("t", "")
-    problem = (info.get("problem_text") or "").strip()
-    if (not problem or info.get("legible") is False) and ocr_text.strip():
-        problem = ocr_text.strip()  # OCR-only fallback
+    problem = clean_text(info.get("problem_text") or "")
+    ocr_text = clean_text(ocr_text)
+    if info.get("is_problem") is not False and (substance(problem) < 8 or info.get("legible") is False) and substance(ocr_text) >= 8:
+        problem = ocr_text  # OCR-only fallback
         info.setdefault("language", "zh" if is_cjk(problem) else "en")
     t2 = time.time()
     log("read_problem src=%s jpeg=%dB snap=%.1fs read=%.1fs ocr_len=%d vlm_err=%s" % (src, len(jpeg), t1 - t0, t2 - t1, len(ocr_text), info_box.get("err")))
-    if not problem or len(problem) < 6 or info.get("legible") is False and info.get("confidence") == "low":
+    if info.get("is_problem") is False or substance(problem) < 8 or (info.get("legible") is False and info.get("confidence") == "low"):
         set_display("idle", "Hold the problem to the camera", "About 20 cm away, flat, well lit.")
         return ("I could not read a problem in the picture. Ask the student to hold the page flat, about 20 cm from the camera, "
                 "with good light and the whole problem in view, then call tutor_read_problem again. (Or they can read it aloud "
@@ -545,5 +556,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    try:
+        os.remove(DISPLAY_FILE)      # no stale panel from an earlier session
+    except OSError:
+        pass
     log("tutor on 127.0.0.1:%d credential=%s solver=%s" % (PORT, map_client.credential_mode(), SOLVER_MODEL))
     ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

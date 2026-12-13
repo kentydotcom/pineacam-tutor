@@ -14,6 +14,7 @@ When /tmp/tutor/snap.req exists the current FULL-RES frame is written as a JPEG 
 without fighting Harness for the camera.
 """
 import os
+import signal
 import struct
 import sys
 import time
@@ -48,6 +49,11 @@ if "--hmirror" in args:
 if "--vflip" in args:
     cam.vflip(1)
 
+def _term(*_):
+    raise KeyboardInterrupt   # SIGTERM -> leave the loop so cam.close() runs (an unclosed camera sticks: 'vi init failed')
+
+
+signal.signal(signal.SIGTERM, _term)
 os.makedirs(SNAP_DIR, exist_ok=True)
 out = os.fdopen(PIPE, "wb", buffering=0)
 last_check = 0.0

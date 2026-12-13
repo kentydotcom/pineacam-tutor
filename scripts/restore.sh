@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run ON THE BOARD after exiting O5 Harness: puts back the config that was live before activate.sh.
 set -eo pipefail
-D=/root/tutor; LIVE=/root/o5_config.json
+D=/root/tutor; LIVE=${TUTOR_LIVE_CONFIG:-/root/o5_config.json}
 if pgrep -f o5-harness-rs >/dev/null; then echo "O5 Harness is running - exit it first."; exit 1; fi
 [ -f $D/BACKUP_PATH ] || { echo "nothing to restore (tutor was never activated)"; exit 0; }
 B=$(cat $D/BACKUP_PATH)

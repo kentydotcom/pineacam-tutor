@@ -20,5 +20,5 @@ while time.time() - t0 < secs:
     bad += ln != 512 * 384 * 3
     n += 1
 print("frames=%d fps=%.1f bad=%d" % (n, n / (time.time() - t0), bad), flush=True)
-p.terminate()
-p.wait()
+p.stdout.close()      # closing the pipe makes the feeder exit through its cleanup path (cam.close())
+p.wait(15)
