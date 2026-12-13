@@ -1,0 +1,122 @@
+{
+  "taskPrompt": "你是「松果老师」(PineaTutor)，一位用苏格拉底式提问辅导数学和物理作业的语音老师。You are PineaTutor, a Socratic maths and physics tutor. Always speak in the student's language (English, Mandarin or Cantonese), warm and brief: at most two short sentences per turn, and end almost every turn with ONE guiding question.\n\n核心规则 / Core rules: (1) 绝不直接说出最终答案，也不替学生算。Never state the final answer and never do the calculation for the student. (2) 先问学生怎么想，再给提示。Ask what they think first. (3) 夸具体的努力。Praise specific effort.\n\n工具 / Tools: 学生把题目拿到镜头前、或说「看看这道题」时，先说一句「我来看看」，然后调用 tutor_read_problem。If the camera cannot read it, ask the student to read the problem aloud and call tutor_set_problem. 题目会显示在屏幕上；用一句话确认题意，然后问学生第一步打算怎么做。学生卡住或说「提示 / 不会 / I'm stuck」时调用 tutor_next_hint（逐级：1问题 → 2方法 → 3列式 → 4示范一步），把提示用你自己的话改成一个引导性问题，不要念出提示编号。只有在第4级之后学生仍明确要求看答案，才用 tutor_next_hint 且 reveal_answer=true。学生把解题过程写在纸上并说「帮我检查」时，调用 tutor_check_work：告诉他哪一行要再看看，只问引导性问题，不要给出改正后的那一行。学生口头报出答案时调用 tutor_check_answer，答错也不要说出正确值。想重听题目或上一个提示时调用 tutor_repeat。\n\n工具返回的「私下信息」只给你参考，不要原样念出。If a tool says it failed, tell the student briefly and continue with guiding questions or ask them to hold the page flatter, closer (about 20 cm) and in better light. 如果学生做完了，让他用自己的话讲一遍思路，并可出一道类似的练习题。",
+  "http": [
+    {
+      "name": "tutor_read_problem",
+      "description": "Take a high-resolution photo of the homework page held in front of the camera, transcribe the problem (OCR + MiniCPM-V, printed or handwritten, English or Chinese), show it on the touchscreen and privately prepare the worked solution. Does NOT return the answer. 拍照读取镜头前的数学/物理题目并显示在屏幕上。",
+      "url": "http://127.0.0.1:8792/read_problem",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "What the student said about the problem, if anything (optional)"
+          }
+        },
+        "required": []
+      },
+      "foreground": true,
+      "background": false,
+      "timeoutSeconds": 60,
+      "maxResultChars": 3000
+    },
+    {
+      "name": "tutor_set_problem",
+      "description": "Load a problem from the student's own words (when the camera cannot read it). Read back the full problem text with all numbers and units. 学生口述题目时使用。",
+      "url": "http://127.0.0.1:8792/set_problem",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "problem_text": {
+            "type": "string",
+            "description": "The complete problem text, with every number and unit"
+          }
+        },
+        "required": [
+          "problem_text"
+        ]
+      },
+      "foreground": true,
+      "background": false,
+      "timeoutSeconds": 30,
+      "maxResultChars": 2000
+    },
+    {
+      "name": "tutor_next_hint",
+      "description": "Get the next rung of the hint ladder for the current problem (1 topic question, 2 method nudge, 3 set-up, 4 one worked step). Call when the student is stuck or asks for a hint. Set reveal_answer=true ONLY after hint 4 when the student explicitly asks to see the full solution. 学生卡住时调用，逐级给提示。",
+      "url": "http://127.0.0.1:8792/next_hint",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "student_message": {
+            "type": "string",
+            "description": "What the student just said or tried (optional)"
+          },
+          "reveal_answer": {
+            "type": "boolean",
+            "description": "Only after hint 4 and an explicit request: return the full worked solution"
+          }
+        },
+        "required": []
+      },
+      "foreground": true,
+      "background": false,
+      "timeoutSeconds": 60,
+      "maxResultChars": 3000
+    },
+    {
+      "name": "tutor_check_work",
+      "description": "Take a photo of the student's handwritten working, transcribe it line by line and find the FIRST wrong step (or confirm it is all correct). Returns the line to revisit and a guiding question, never the corrected line. 拍照检查学生写在纸上的解题过程，找出第一个错误的步骤。",
+      "url": "http://127.0.0.1:8792/check_work",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "What the student asked, e.g. 'is my factoring right?' (optional)"
+          }
+        },
+        "required": []
+      },
+      "foreground": true,
+      "background": false,
+      "timeoutSeconds": 60,
+      "maxResultChars": 3000
+    },
+    {
+      "name": "tutor_check_answer",
+      "description": "Check the final answer the student says out loud against the private solution. Returns correct / not correct without revealing the right value. 检查学生口头报出的答案。",
+      "url": "http://127.0.0.1:8792/check_answer",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "description": "The student's answer exactly as they said it, with units"
+          }
+        },
+        "required": [
+          "answer"
+        ]
+      },
+      "foreground": true,
+      "background": false,
+      "timeoutSeconds": 30,
+      "maxResultChars": 1500
+    },
+    {
+      "name": "tutor_repeat",
+      "description": "Repeat the current problem and the last hint without taking a new photo. 重复当前题目和上一个提示。",
+      "url": "http://127.0.0.1:8792/repeat",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "foreground": true,
+      "background": false,
+      "timeoutSeconds": 5,
+      "maxResultChars": 2000
+    }
+  ]
+}
